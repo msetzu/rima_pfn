@@ -10,6 +10,8 @@ from typing import Optional
 import hashlib
 import numpy
 import pandas
+import sdm
+from sdm import TableTensor
 from sklearn.metrics import classification_report, balanced_accuracy_score
 from sklearn.model_selection import train_test_split, GroupShuffleSplit
 from sklearn.preprocessing import LabelEncoder
@@ -262,7 +264,7 @@ def icl_task(d: pandas.DataFrame, task, icl_task_config) -> tuple[dict, dict]:
     fit_predictions = numpy.full(query.shape[0], majority_class_fit)
     sizes = numpy.full(query.shape[0], numpy.nan)
 
-    icl_model = TabularModel()
+    icl_model = TabularModel(initialize=True)
     # group together query sets with the same context
     for context_index, query_index in tqdm(context_to_queries_indexes.items(), desc=f"[ICL] Task {task['label']} {icl_task_config}"):
         local_context = context_set.loc[numpy.array(context_index)]
@@ -306,10 +308,21 @@ def icl_task(d: pandas.DataFrame, task, icl_task_config) -> tuple[dict, dict]:
         # ensure that every inference label is present in context
         context_label_set, query_label_set = set(local_context[task["label"]].values), set(local_query[task["label"]])
         if query_label_set == context_label_set or query_label_set.issubset(context_label_set):
-            # icl
-            icl_model.zero_shot(local_context, task["label"], task=task["task"])
+            # kv caching
+            overrides = icl_model.overrides(task["label"], task["task"])
+            stypes = sdm.infer_stypes(local_context, overrides=overrides)
+            local_context_table = TableTensor.from_pandas(
+                df=local_context,
+                stypes=stypes,
+                device=rima_pfn.DEVICE,
+            )
+            icl_model.model.fit(
+                x=local_context_table.drop_columns([task["label"]]),
+                y=local_context_table[:, task["label"]]
+            )
+            # query
             with torch.inference_mode():
-                icl_predictions[query_index] = icl_model.predict(local_query, task["label"], task=task["task"])
+                icl_predictions[query_index] = icl_model.predict(local_query, task["label"], task=task["task"], stypes={k: v for k, v in stypes.items() if k != task["label"]})
             icl_model.model.clear()
 
             sizes[query_index] = local_context.shape[0]      
@@ -410,6 +423,7 @@ def run(config_file, report_name):
 
 
             except Exception as e:
+                torch.cuda.empty_cache()
                 print(f"\tError on fit on {report_name}")
                 with open(f"{report_name}.fit.error", "a") as log:
                     log.write(str(datetime.now()) + "\n" + str(traceback.format_exc()) + "\n\n\n")
@@ -433,6 +447,7 @@ def run(config_file, report_name):
                 
                 task_reports.to_csv(report_name, index=False)
             except Exception as e:
+                torch.cuda.empty_cache()
                 print(f"\tError on tuning on {report_name}")
                 with open(f"{report_name}.tune.error", "a") as log:
                     log.write(str(datetime.now()) + "\n" + str(traceback.format_exc()) + "\n\n\n")
@@ -440,8 +455,10 @@ def run(config_file, report_name):
 
         print("\tICL...")
         for task_icl in task["modes"].get("icl", []):
+            task_icl_hash = hashlib.md5(json.dumps(task_icl, sort_keys=True).encode()).hexdigest()
             try:
-                task_icl_hash = hashlib.md5(json.dumps(task_icl, sort_keys=True).encode()).hexdigest()
+                task_icl["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
+                task["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
                 if task_reports[
                     (task_reports["model"] == "TabICLv2") &
                     (task_reports["task"] == "icl") &
@@ -460,6 +477,7 @@ def run(config_file, report_name):
                 
                 task_reports.to_csv(report_name, index=False)
             except Exception as e:
+                torch.cuda.empty_cache()
                 print(f"\tError on ICL on {report_name}")
                 with open(f"{report_name}.icl.{task_icl_hash}.error", "a") as log:
                     log.write(str(datetime.now()) + "\n" + str(traceback.format_exc()) + "\n\n\n")
