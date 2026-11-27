@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -3496,6 +3496,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pandas-stubs" },
     { name = "scipy-stubs" },
+    { name = "structured-data-models" },
     { name = "tabpfn-client" },
     { name = "tabpfn-extensions", extra = ["all"] },
     { name = "xgboost", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -3511,6 +3512,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.3.3" },
     { name = "pandas-stubs", specifier = "~=2.3.3" },
     { name = "scipy-stubs", specifier = "~=1.17.1" },
+    { name = "structured-data-models", specifier = ">=0.3.0" },
     { name = "tabpfn-client", specifier = ">=0.6.0" },
     { name = "tabpfn-extensions", extras = ["all"], specifier = ">=0.6.3" },
     { name = "xgboost", specifier = ">=3.2.0" },
@@ -3992,6 +3994,23 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/28/e3/55dcc2cfbc3ca9c29519eb6884dd1415ecb53b0e934862d3559ddcb7e20b/stack_data-0.6.3.tar.gz", hash = "sha256:836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9", size = 44707, upload-time = "2023-09-30T13:58:05.479Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/7b/ce1eafaf1a76852e2ec9b22edecf1daa58175c090266e9f6c64afcd81d91/stack_data-0.6.3-py3-none-any.whl", hash = "sha256:d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695", size = 24521, upload-time = "2023-09-30T13:58:03.53Z" },
+]
+
+[[package]]
+name = "structured-data-models"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "numpy" },
+    { name = "pyarrow" },
+    { name = "safetensors" },
+    { name = "torch" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9f/5f/fb9831e5940bc5cc7fbb6cd1516b655567faf6472c84f140d673d716f81c/structured_data_models-0.3.0.tar.gz", hash = "sha256:3f514e760ce55171631e010e83a3c02e3a684d5908f8853fb5057a00a389d3a4", size = 4611081, upload-time = "2026-11-20T16:01:20.518Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/d3/3cb8754bae8b7b49a519725eb00a6bad72287f6f38c9a4ac03fc58f55db0/structured_data_models-0.3.0-py3-none-any.whl", hash = "sha256:f7e397fd312be980dfcd4a6c7b30bd99ab588171e1f0b0bd4c7d74b5645e291c", size = 483906, upload-time = "2026-11-20T16:01:18.867Z" },
 ]
 
 [[package]]
