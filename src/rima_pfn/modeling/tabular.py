@@ -75,8 +75,11 @@ def validate_model(
 
 
 class TabularModel:
-    def __init__(self):
-        self.model = None
+    def __init__(self, initialize: bool = False):
+        if initialize:
+            self.model = TabICLv2(device=rima_pfn.DEVICE)
+        else:
+            self.model = None
         self.is_fit = False
 
         # mapping from and to torch in finetuning
@@ -98,6 +101,7 @@ class TabularModel:
         if self.model is None:
             self.model = TabICLv2(device=rima_pfn.DEVICE)
 
+        print(data[label].values[:3])
         with torch.no_grad():
             self.model.fit(
                 x=table.drop_columns(label),
@@ -109,19 +113,20 @@ class TabularModel:
 
         return self
 
-    def predict(self, data: pandas.DataFrame, label: str, task: Task, astype: Optional = None, **kwargs) -> torch.Tensor:
+
+    def predict(self, data: pandas.DataFrame, label: str, task: Task, astype: Optional = None, stypes: Optional = None, **kwargs) -> torch.Tensor:
         """Implementation w/ the SDM library: https://github.com/NVIDIA/structured-data-models"""
         overrides = self.overrides(label, task)
-        inference_data = data.drop(columns=[label], errors="ignore")
+        df = data.drop(columns=[label], errors="ignore")
         table = TableTensor.from_pandas(
-            df=inference_data,
-            stypes=sdm.infer_stypes(inference_data, overrides=overrides),
+            df=df,
+            stypes=sdm.infer_stypes(df, overrides=overrides) if stypes is None else stypes,
             device=rima_pfn.DEVICE,
         )
 
-        # also predictions are tabletensors: convert to numpy
         with torch.inference_mode():
             table_predictions = self.model.predict(table, **kwargs).to_pandas()
+        # also predictions are tabletensors: convert to numpy
         predictions = table_predictions.idxmax(axis=1).to_numpy()
 
         if astype is not None:
