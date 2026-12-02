@@ -22,7 +22,7 @@ from xgboost import XGBClassifier
 import rima_pfn
 from rima_pfn.data import RIMADataset
 from rima_pfn.modeling import context
-from rima_pfn.modeling.tabular import TabularModel, ICLTabularModel
+from rima_pfn.modeling.tabular import TabularModel
 from rima_pfn.modeling.tasks import Task
 
 

@@ -70,7 +70,266 @@
                 "onset_novelty_mean": 22.90
               }
             }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "bpm": 12.5
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "beats_count": 7.5
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "loudness": 125.0
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "flatness_mean": 0.05
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "lexical_density": 0.05
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "danceability": 0.09
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "spectral_energy_max": 0.245
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "onset_novelty_mean": 11.45
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "bpm": 6.25
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "beats_count": 3.75
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "loudness": 62.5
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "flatness_mean": 0.025
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "lexical_density": 0.025
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "danceability": 0.045
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "spectral_energy_max": 0.1225
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "onset_novelty_mean": 5.725
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "bpm": 1.25
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "beats_count": 0.75
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "loudness": 12.5
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "flatness_mean": 0.005
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "lexical_density": 0.005
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "danceability": 0.009
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "spectral_energy_max": 0.0245
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "onset_novelty_mean": 1.145
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "bpm": 0.25
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "beats_count": 0.15
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "loudness": 2.5
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "flatness_mean": 0.001
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "lexical_density": 0.001
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "danceability": 0.0018
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "spectral_energy_max": 0.0049
+              }
+            }
+          },
+          {
+            "selection_policy": "almost_same",
+            "kwargs": {
+              "selection_columns": {
+                "onset_novelty_mean": 0.229
+              }
+            }
           }
+
+          
+
         ]
       },
       "exclude_classes": ["Puglia", "Emilia-Romagna", "Calabria"],
