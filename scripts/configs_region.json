@@ -327,9 +327,6 @@
               }
             }
           }
-
-          
-
         ]
       },
       "exclude_classes": ["Puglia", "Emilia-Romagna", "Calabria"],

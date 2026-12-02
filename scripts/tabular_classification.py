@@ -385,6 +385,7 @@ def run(config_file, report_name):
             "icl_config_hash"
         ])
 
+    print("here")
     for task_name, task in config["tasks"].items():
         print(f"Task: {task_name}")
         task["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
