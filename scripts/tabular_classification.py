@@ -266,7 +266,7 @@ def icl_task(d: pandas.DataFrame, task, icl_task_config) -> tuple[dict, dict]:
 
     icl_model = TabularModel(initialize=True)
     # group together query sets with the same context
-    for context_index, query_index in tqdm(context_to_queries_indexes.items(), desc=f"[ICL] Task {task['label']} {icl_task_config}"):
+    for context_index, query_index in context_to_queries_indexes.items():
         local_context = context_set.loc[numpy.array(context_index)]
         local_query = query.loc[query_index]
         local_sklearn_context = sklearn_context_set.loc[numpy.array(context_index)]
@@ -456,12 +456,11 @@ def run(config_file, report_name):
 
         print("\tICL...")
         print(f"ICL tasks: {len(task['modes']['icl'])}")
-        for task_icl in task["modes"].get("icl", []):
+        for task_icl in tqdm(task["modes"].get("icl", [])):
             task_icl_hash = hashlib.md5(json.dumps(task_icl, sort_keys=True).encode()).hexdigest()
             try:
                 task_icl["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
                 task["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
-                print(f"\tICL task {task_icl_hash}")
                 if task_reports[
                     (task_reports["model"] == "TabICLv2") &
                     (task_reports["task"] == "icl") &
