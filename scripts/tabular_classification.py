@@ -455,6 +455,7 @@ def run(config_file, report_name):
 
 
         print("\tICL...")
+        print(f"ICL tasks: {len(task['modes']['icl'])}")
         for task_icl in task["modes"].get("icl", []):
             task_icl_hash = hashlib.md5(json.dumps(task_icl, sort_keys=True).encode()).hexdigest()
             try:
