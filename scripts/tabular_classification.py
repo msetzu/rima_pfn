@@ -460,6 +460,7 @@ def run(config_file, report_name):
             try:
                 task_icl["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
                 task["task"] = Task.CLASSIFICATION if task["type"] == "classification" else Task.REGRESSION
+                print(f"\tICL task {task_icl_hash}")
                 if task_reports[
                     (task_reports["model"] == "TabICLv2") &
                     (task_reports["task"] == "icl") &
